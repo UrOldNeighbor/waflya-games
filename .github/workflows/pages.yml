@@ -17,11 +17,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Verify preliminary policy markers
+      - name: Verify closed-test policy
         run: |
           for policy in site/games/night-relay/privacy/{ru,en}/index.html; do
-            grep -Fq '<meta name="robots" content="noindex">' "$policy" || exit 1
-            grep -Fq '<meta name="policy-status" content="preliminary">' "$policy" || exit 1
+            grep -Fq '<meta name="policy-status" content="closed-test">' "$policy" || exit 1
+            grep -Fq 'href="mailto:waflyagames@yandex.ru"' "$policy" || exit 1
           done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
