@@ -1,0 +1,391 @@
+* {
+  box-sizing:border-box
+}
+:root {
+  color-scheme:dark;
+  --bg:#0e1016;
+  --panel:#171a24;
+  --line:#303341;
+  --text:#f7f4ef;
+  --muted:#b9bbc8;
+  --accent:#f1a8c1;
+  --violet:#a9a4ff
+}
+[hidden] {
+  display:none!important
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:1rem/1.6 system-ui,sans-serif
+}
+a {
+  color:inherit;
+  text-underline-offset:.25em
+}
+a:focus-visible,summary:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:4px
+}
+img {
+  max-width:100%;
+  height:auto;
+  display:block
+}
+.wrap {
+  width:min(1120px,calc(100% - 48px));
+  margin-inline:auto
+}
+header {
+  border-bottom:1px solid var(--line);
+  background:#101219
+}
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-height:76px
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:750;
+  text-decoration:none;
+  white-space:nowrap
+}
+.brand img {
+  width:38px;
+  border-radius:9px
+}
+nav,.lang {
+  display:flex;
+  align-items:center;
+  gap:18px
+}
+nav a {
+  text-decoration:none
+}
+nav a:hover,.textlink:hover {
+  color:var(--accent)
+}
+.lang {
+  gap:4px;
+  flex-shrink:0
+}
+.lang a {
+  font-size:.77rem;
+  padding:8px;
+  text-decoration:none;
+  color:var(--muted);
+  border-radius:7px
+}
+.lang a[aria-current] {
+  background:var(--panel);
+  color:var(--accent)
+}
+h1,h2,h3,p {
+  margin:0
+}
+h1,h2,h3 {
+  line-height:1.04;
+  letter-spacing:-.04em
+}
+h1 {
+  font-size:clamp(3rem,8vw,7.3rem)
+}
+h2 {
+  font-size:clamp(2rem,4vw,3.8rem)
+}
+h3 {
+  font-size:clamp(1.7rem,3vw,2.7rem)
+}
+p {
+  color:var(--muted)
+}
+.eyebrow {
+  font-size:.76rem;
+  font-weight:750;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:15px
+}
+.hero {
+  background:radial-gradient(ellipse at 74% 48%,#352332 0,transparent 58%),var(--bg);
+  border-bottom:1px solid var(--line)
+}
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  align-items:center;
+  gap:36px;
+  padding-block:64px;
+  min-height:490px
+}
+.hero h1 span {
+  display:block;
+  color:var(--accent)
+}
+.hero .lead,.game-head .lead {
+  max-width:44ch;
+  font-size:clamp(1.05rem,2vw,1.3rem);
+  margin-block:20px 28px
+}
+.hero-logo {
+  width:min(100%,390px);
+  justify-self:center;
+  filter:drop-shadow(0 14px 40px #0008);
+  animation:appear .55s ease-out both
+}
+@keyframes appear {
+  from {
+    opacity:0;
+    transform:translateY(8px)
+  }
+  to {
+    opacity:1;
+    transform:none
+  }
+}
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:8px 18px;
+  border:1px solid var(--accent);
+  border-radius:10px;
+  color:#21131d;
+  background:var(--accent);
+  text-decoration:none;
+  font-weight:750;
+  transition:background .18s
+}
+.button:hover {
+  background:#ffd0df
+}
+.section {
+  padding-block:58px
+}
+.section h2 {
+  margin-bottom:25px
+}
+.catalog {
+  display:grid;
+  gap:20px
+}
+.game-card {
+  display:grid;
+  grid-template-columns:1.18fr 1fr;
+  border:1px solid var(--line);
+  border-radius:19px;
+  overflow:hidden;
+  background:var(--panel)
+}
+.card-art {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  min-height:220px
+}
+.card-info {
+  padding:clamp(20px,4vw,45px);
+  align-self:center
+}
+.card-info p:not(.eyebrow) {
+  margin-block:12px 20px
+}
+.textlink {
+  color:var(--accent);
+  font-weight:700
+}
+.other-games,.features,.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px
+}
+.other-games {
+  grid-template-columns:repeat(2,minmax(0,1fr))
+}
+.tile,.contact,.notice {
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--panel);
+  padding:22px
+}
+.tile h3 {
+  font-size:1.35rem;
+  margin-bottom:8px
+}
+.contact p {
+  margin-top:10px
+}
+footer {
+  border-top:1px solid var(--line);
+  padding-block:24px;
+  color:var(--muted)
+}
+.foot {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px
+}
+.game-head {
+  border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse at 78% 45%,#25234b,transparent 65%)
+}
+.game-intro {
+  display:grid;
+  grid-template-columns:1fr minmax(110px,240px);
+  align-items:center;
+  gap:26px;
+  padding-block:56px
+}
+.game-icon {
+  border:1px solid var(--line);
+  border-radius:24%;
+  width:100%
+}
+.gallery figure {
+  margin:0;
+  min-width:0
+}
+.gallery img {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:14px
+}
+figcaption {
+  color:var(--muted);
+  margin-top:8px
+}
+.legal-links,.stores {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 22px;
+  margin-top:12px
+}
+.legal {
+  max-width:76ch;
+  padding-block:48px
+}
+.legal h1 {
+  font-size:clamp(2rem,6vw,4rem);
+  overflow-wrap:anywhere;
+  margin-bottom:18px
+}
+.legal h2 {
+  font-size:1.6rem;
+  margin-block:28px 10px
+}
+.legal p {
+  margin-block:10px
+}
+.legal a {
+  color:var(--accent);
+  overflow-wrap:anywhere
+}
+.legal pre {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:.85rem
+}
+.legal details {
+  padding:10px 0;
+  border-bottom:1px solid var(--line)
+}
+.legal :target {
+  scroll-margin:20px
+}
+.skip {
+  position:absolute;
+  top:8px;
+  left:8px;
+  transform:translateY(-150%);
+  background:var(--accent);
+  color:#171a24;
+  padding:8px;
+  z-index:5
+}
+.skip:focus {
+  transform:none
+}
+@media(max-width:720px) {
+  .hero-grid {
+    grid-template-columns:1fr;
+    gap:23px;
+    padding-block:35px;
+    min-height:0
+  }
+  .hero-logo {
+    grid-row:1;
+    width:min(54%,225px)
+  }
+  .game-card {
+    grid-template-columns:1fr
+  }
+  .card-art {
+    min-height:0
+  }
+  .features {
+    grid-template-columns:1fr
+  }
+  .section {
+    padding-block:40px
+  }
+}
+@media(max-width:490px) {
+  .wrap {
+    width:calc(100% - 32px)
+  }
+  .nav {
+    flex-wrap:wrap;
+    padding-block:10px;
+    gap:5px 10px
+  }
+  .nav nav {
+    order:3;
+    width:100%;
+    font-size:.9rem
+  }
+  .game-intro {
+    grid-template-columns:1fr;
+    padding-block:32px
+  }
+  .game-icon {
+    grid-row:1;
+    width:90px
+  }
+  .other-games {
+    grid-template-columns:1fr
+  }
+  .gallery {
+    gap:8px
+  }
+  figcaption {
+    font-size:.8rem;
+    overflow-wrap:anywhere
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important
+  }
+}
+
+.legal {
+  overflow-wrap:anywhere;
+}
+.legal pre {
+  max-width:100%;
+  overflow-x:auto;
+}

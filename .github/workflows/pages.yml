@@ -1,0 +1,31 @@
+name: Publish website
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify preliminary policy markers
+        run: |
+          for policy in site/games/night-relay/privacy/{ru,en}/index.html; do
+            grep -Fq '<meta name="robots" content="noindex">' "$policy" || exit 1
+            grep -Fq '<meta name="policy-status" content="preliminary">' "$policy" || exit 1
+          done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment

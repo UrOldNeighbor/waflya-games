@@ -1,0 +1,16 @@
+*
+!/.gitignore
+!/README.md
+!/site/
+!/site/**
+/site/**/.env*
+/site/**/*.apk
+/site/**/*.aab
+/site/**/*.jks
+/site/**/*.keystore
+/site/**/*.pem
+/site/**/*.zip
+/site/**/__pycache__/
+!/.github/
+!/.github/workflows/
+!/.github/workflows/pages.yml
